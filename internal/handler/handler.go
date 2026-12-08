@@ -8,10 +8,10 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/mukul-work/golang-distributed-task-queue/authutil"
-	"github.com/mukul-work/golang-distributed-task-queue/internal/dbgen"
-	"github.com/mukul-work/golang-distributed-task-queue/internal/service"
-	"github.com/mukul-work/golang-distributed-task-queue/models"
+	"github.com/mukul-work/Conveyor/authutil"
+	"github.com/mukul-work/Conveyor/internal/dbgen"
+	"github.com/mukul-work/Conveyor/internal/service"
+	"github.com/mukul-work/Conveyor/models"
 )
 
 type Handler struct {

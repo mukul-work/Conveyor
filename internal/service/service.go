@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	"github.com/mukul-work/golang-distributed-task-queue/internal/dbgen"
-	"github.com/mukul-work/golang-distributed-task-queue/internal/store"
+	"github.com/mukul-work/Conveyor/internal/dbgen"
+	"github.com/mukul-work/Conveyor/internal/store"
 )
 
 type Queue interface {

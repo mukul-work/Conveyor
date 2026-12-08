@@ -9,30 +9,30 @@ import (
 	"os"
 
 	"github.com/joho/godotenv"
-	"github.com/mukul-work/golang-distributed-task-queue/internal/db"
-	"github.com/mukul-work/golang-distributed-task-queue/internal/handler"
-	"github.com/mukul-work/golang-distributed-task-queue/models"
+	"github.com/mukul-work/Conveyor/internal/db"
+	"github.com/mukul-work/Conveyor/internal/dbgen"
+	"github.com/mukul-work/Conveyor/internal/handler"
 )
 
-func worker(id int, queue <-chan models.Job) {
+func worker(id int, queue <-chan dbgen.Job) {
 	for job := range queue {
-		fmt.Printf("Worker %d picked Job %d\n", id, job.Id)
+		fmt.Printf("Worker %d picked Job %d\n", id, job.ID)
 		err := process(job)
 		if err != nil {
 			fmt.Println(err)
 			continue
 		}
-		fmt.Printf("Worker %d completed Job %d\n\n", id, job.Id)
+		fmt.Printf("Worker %d completed Job %d\n\n", id, job.ID)
 	}
 }
 
-func process(job models.Job) error {
+func process(job dbgen.Job) error {
 	job.Attempts++
 	fmt.Printf("Attempt no. : %d\n", job.Attempts)
 	if job.MaxAttempts < job.Attempts {
 		return errors.New("Job removed from queue\n")
 	}
-	if job.Id == 2 {
+	if job.ID == "2" {
 		return errors.New("Job failed\n")
 	}
 
@@ -54,10 +54,8 @@ func main() {
 
 	defer pool.Close()
 
-	queue := make(chan models.Job, 10)
-	h := handler.Handler{
-		Queue: queue,
-	}
+	queue := make(chan dbgen.Job, 10)
+	h := handler.NewHandlerService(queue)
 
 	// start 4 workers
 	for i := 0; i < 4; i++ {
@@ -65,7 +63,7 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
-	mux.HandleFunc("/create", h.CreateJob)
+	mux.HandleFunc("/create", h.PostJob)
 
 	fmt.Println("Server running on :8080")
 	http.ListenAndServe(":8080", mux)

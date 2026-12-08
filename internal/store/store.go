@@ -5,7 +5,7 @@ import (
 	"fmt"
 
 	"github.com/jackc/pgx/v5/pgxpool"
-	"github.com/mukul-work/golang-distributed-task-queue/internal/dbgen"
+	"github.com/mukul-work/Conveyor/internal/dbgen"
 )
 
 type Store struct {
